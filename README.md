@@ -32,8 +32,6 @@ flowchart LR
 
 STM32 的 CAN1 对应已接通的 RK Linux `can1` 接口。上位机请求进入下位机保护任务处理，界面通过应答和实际回读确认控制结果。
 
-[查看完整工程流程图](docs/images/flowchart.png)
-
 ## 界面与交互
 
 1024×600 横屏，共五个页面，静态布局集中在 `host/forms/main_window.ui` 中。
