@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<RCC>
+  <qresource prefix="/icons">
+    <file alias="navAlarms-active.png">icons/navAlarms-active.png</file>
+    <file alias="navAlarms.png">icons/navAlarms.png</file>
+    <file alias="navHealth-active.png">icons/navHealth-active.png</file>
+    <file alias="navHealth.png">icons/navHealth.png</file>
+    <file alias="navOverview-active.png">icons/navOverview-active.png</file>
+    <file alias="navOverview.png">icons/navOverview.png</file>
+    <file alias="navSettings-active.png">icons/navSettings-active.png</file>
+    <file alias="navSettings.png">icons/navSettings.png</file>
+    <file alias="navTrends-active.png">icons/navTrends-active.png</file>
+    <file alias="navTrends.png">icons/navTrends.png</file>
+  </qresource>
+</RCC>

@@ -1,0 +1,10 @@
+build*/
+*.user
+*.o
+moc_*
+qrc_*
+Makefile*
+.qmake.stash
+screenshots/
+.qtcreator-backup/
+.setup/
