@@ -1,20 +1,20 @@
 # SOC / SOH / 内置均衡实现与测试
 
-日期：2026-12-07。上位机 D:/BMS/BMS_HostUI，下位机 D:/BMS/BMS_V2。
+日期：2026-12-07。上位机 D:/BMS/host，下位机 D:/BMS/firmware。
 按用户确认配置：五节普通 3.6/3.7V、充满 4.2V 的锂离子电芯，额定容量约 2900mAh，使用 BQ76920 内置均衡。
 
 ## 代码入口
 
 | 文件 | 职责 |
 | --- | --- |
-| BMS_V2/User/BMS/Src/BMS_Analysis.c | SOC 积分、OCV 初值与校正、SOH 容量学习、学习记录保存/恢复；保留原最高最低电压计算 |
-| BMS_V2/User/BMS/Inc/BMS_Analysis.h | 电芯容量、曲线编号、电流方向/零点、静置时间与结果接口 |
-| BMS_V2/User/BMS/Src/BMS_Balance.c | 独立均衡模块：通道选择、回差、开/停节拍、温度/电流/故障/超时拦截 |
-| BMS_V2/User/Task/Src/BMS_AnalysisTask.c | 原 analysis 任务的采样接线、结果刷新及待机保存 |
-| BMS_V2/User/Task/Src/BMS_ProtectTask.c | 原保护任务中串行执行均衡请求，250ms 服务周期，无新增 RTOS 任务 |
-| BMS_HostUI/src/backend/gauge_protocol.* | 健康数据分帧解码、均衡参数验证和状态回读 |
-| BMS_HostUI/src/backend/bms_backend.* | 请求应答、实际回读确认、心跳续租、超时、能力声明和健康数据分发 |
-| BMS_HostUI/src/pages/health_page.* | 显示设备给出的 SOC/SOH，缓存最多 30 分钟的健康曲线；不在 UI 中计算电池算法 |
+| firmware/User/BMS/Src/BMS_Analysis.c | SOC 积分、OCV 初值与校正、SOH 容量学习、学习记录保存/恢复；保留原最高最低电压计算 |
+| firmware/User/BMS/Inc/BMS_Analysis.h | 电芯容量、曲线编号、电流方向/零点、静置时间与结果接口 |
+| firmware/User/BMS/Src/BMS_Balance.c | 独立均衡模块：通道选择、回差、开/停节拍、温度/电流/故障/超时拦截 |
+| firmware/User/Task/Src/BMS_AnalysisTask.c | 原 analysis 任务的采样接线、结果刷新及待机保存 |
+| firmware/User/Task/Src/BMS_ProtectTask.c | 原保护任务中串行执行均衡请求，250ms 服务周期，无新增 RTOS 任务 |
+| host/src/backend/gauge_protocol.* | 健康数据分帧解码、均衡参数验证和状态回读 |
+| host/src/backend/bms_backend.* | 请求应答、实际回读确认、心跳续租、超时、能力声明和健康数据分发 |
+| host/src/pages/health_page.* | 显示设备给出的 SOC/SOH，缓存最多 30 分钟的健康曲线；不在 UI 中计算电池算法 |
 
 界面仍使用原 forms/main_window.ui 和五页导航，构建仍只使用根 CMakeLists.txt。
 

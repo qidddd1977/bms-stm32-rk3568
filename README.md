@@ -36,7 +36,7 @@ STM32 的 CAN1 对应已接通的 RK Linux `can1` 接口。上位机请求进入
 
 ## 界面与交互
 
-1024×600 横屏，共五个页面，静态布局集中在 `BMS_HostUI/forms/main_window.ui` 中。
+1024×600 横屏，共五个页面，静态布局集中在 `host/forms/main_window.ui` 中。
 
 | 页面 | 内容 |
 | --- | --- |
@@ -71,7 +71,7 @@ STM32 的 CAN1 对应已接通的 RK Linux `can1` 接口。上位机请求进入
 
 ```text
 .
-├── BMS_V2/                 STM32 固件
+├── firmware/              STM32 固件
 │   ├── Core/               启动、外设配置与中断
 │   ├── Drivers/            CMSIS 和 STM32 HAL
 │   ├── FreeRTOS/           RTOS 内核与配置
@@ -79,7 +79,7 @@ STM32 的 CAN1 对应已接通的 RK Linux `can1` 接口。上位机请求进入
 │   ├── User/BMS/           采样、保护、通信、SOC/SOH、均衡
 │   ├── User/Task/          任务接线
 │   └── MDK-ARM/            Keil 工程
-├── BMS_HostUI/             RK3568 Qt 上位机
+├── host/                  RK3568 Qt 上位机
 │   ├── CMakeLists.txt      上位机唯一构建入口
 │   ├── forms/              Qt Designer 界面
 │   ├── src/backend/        CAN、协议、事务与工作线程
@@ -90,13 +90,13 @@ STM32 的 CAN1 对应已接通的 RK Linux `can1` 接口。上位机请求进入
 └── docs/images/            实机截图与流程图
 ```
 
-下位机当前目录为 `BMS_V2`，Keil 项目及目标沿用 `BMS_V1` 名称。
+下位机当前目录为 `firmware`，Keil 项目及目标沿用 `BMS_V1` 名称。
 
 ## 构建与运行
 
 ### STM32 固件
 
-1. 在 Keil MDK 打开 `BMS_V2/MDK-ARM/BMS_V1.uvprojx`。
+1. 在 Keil MDK 打开 `firmware/MDK-ARM/BMS_V1.uvprojx`。
 2. 使用 ARMCC 5.06 update 7，安装项目指定的 STM32F1 设备支持包。
 3. 构建 `BMS_V1` 目标，经 ST-Link 下载并校验。
 
@@ -107,11 +107,11 @@ STM32 的 CAN1 对应已接通的 RK Linux `can1` 接口。上位机请求进入
 上位机目标为 Linux AArch64、Qt5 Widgets、C++17，使用 CMake 3.16 及以上版本。Ubuntu 开发机需准备 AArch64 编译器与 ARM64 Qt SDK。
 
 ```sh
-cmake -S BMS_HostUI -B BMS_HostUI/build-rk3568-ui \
+cmake -S host -B host/build-rk3568-ui \
   -DCMAKE_BUILD_TYPE=Debug \
   -DBMS_QT_ROOT="$HOME/CROSS_COMPILE/Qt-5.12.9-arm64" \
   -DBMS_BUILD_TESTS=OFF
-cmake --build BMS_HostUI/build-rk3568-ui -j4
+cmake --build host/build-rk3568-ui -j4
 ```
 
 将生成的 `bms_host_ui` 传至 RK3568。在已有桌面会话中配置接口并运行。
@@ -138,11 +138,11 @@ DISPLAY=:0 ./bms_host_ui --fullscreen --can-interface can1 --can-bitrate 500000
 
 ## 文档
 
-- [完整上下位机技术文档](BMS_HostUI/docs/technical-document/BMS_上下位机技术文档.md)
-- [CAN 协议](BMS_HostUI/docs/CAN_PROTOCOL.md)
-- [SOC / SOH / 均衡与验证记录](BMS_HostUI/docs/SOC_SOH_BALANCE.md)
-- [充放电与自动恢复](BMS_HostUI/docs/CHARGE_RECOVERY.md)
-- [上位机编辑与构建](BMS_HostUI/README.md)
+- [完整上下位机技术文档](host/docs/technical-document/BMS_上下位机技术文档.md)
+- [CAN 协议](host/docs/CAN_PROTOCOL.md)
+- [SOC / SOH / 均衡与验证记录](host/docs/SOC_SOH_BALANCE.md)
+- [充放电与自动恢复](host/docs/CHARGE_RECOVERY.md)
+- [上位机编辑与构建](host/README.md)
 - [第三方组件说明](THIRD_PARTY.md)
 
 截图与测试结论来自 2026-12-07 及之前的归档记录。

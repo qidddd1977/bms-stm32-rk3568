@@ -1,13 +1,13 @@
 # BMS RK3568 工程约定
 
-本文件是用户指定的工程规范，后续修改必须遵守。当前工程为 RK3568 Qt UI 与 SocketCAN 接入；已接入 BMS_V2 CAN v1 遥测与充放电/恢复控制；SOC/SOH 与内置均衡已接入设备扩展。
+本文件是用户指定的工程规范，后续修改必须遵守。当前工程为 RK3568 Qt UI 与 SocketCAN 接入；已接入 firmware CAN v1 遥测与充放电/恢复控制；SOC/SOH 与内置均衡已接入设备扩展。
 
 ## 工程位置
 
-- Windows 上位机源工程：`D:/BMS/BMS_HostUI`。
+- Windows 上位机源工程：`D:/BMS/host`。
 - 已实机确认 STM32 接线对应 RK Linux 的 `can1`，名义速率 500000 bit/s。
-- 当前下位机参考工程：`D:/BMS/BMS_V2`，后续以 V2 为准，不再将 BMS_V1 作为当前版本。
-- 用户未明确要求修改下位机时，只读取 V2 进行协议和硬件配置核对。
+- 当前下位机参考工程：`D:/BMS/firmware`，当前固件以 firmware 目录为准，旧 BMS_V1 目录为历史版本。
+- 用户未明确要求修改下位机时，只读取 firmware 进行协议和硬件配置核对。
 
 ## 平台与构建
 

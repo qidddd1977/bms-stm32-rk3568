@@ -4,9 +4,9 @@
 
 | 组件 | 位置 | 许可依据 |
 | --- | --- | --- |
-| FreeRTOS Kernel | `BMS_V2/FreeRTOS` | 内核源文件中的 MIT 许可声明 |
-| ARM CMSIS | `BMS_V2/Drivers/CMSIS` | 该目录 `LICENSE.txt` 与源文件声明 |
-| STM32F1 CMSIS Device | `BMS_V2/Drivers/CMSIS/Device/ST/STM32F1xx` | 该目录 `LICENSE.txt` 与源文件声明 |
-| STM32F1 HAL Driver | `BMS_V2/Drivers/STM32F1xx_HAL_Driver` | 该目录 `LICENSE.txt` 与源文件声明 |
+| FreeRTOS Kernel | `firmware/FreeRTOS` | 内核源文件中的 MIT 许可声明 |
+| ARM CMSIS | `firmware/Drivers/CMSIS` | 该目录 `LICENSE.txt` 与源文件声明 |
+| STM32F1 CMSIS Device | `firmware/Drivers/CMSIS/Device/ST/STM32F1xx` | 该目录 `LICENSE.txt` 与源文件声明 |
+| STM32F1 HAL Driver | `firmware/Drivers/STM32F1xx_HAL_Driver` | 该目录 `LICENSE.txt` 与源文件声明 |
 
 上位机使用 Qt5 Widgets，Qt SDK 与运行库由构建/运行环境单独提供。使用和分发相关组件时遵守相应组件的许可条件。

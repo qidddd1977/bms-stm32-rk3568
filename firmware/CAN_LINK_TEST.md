@@ -1,8 +1,6 @@
-> 本文件保留当时版本的实现/测试记录；当前 SOC/SOH 与均衡状态以 SOC_SOH_BALANCE.md 为准。
+# STM32 firmware 与 RK3568 真实 CAN 联调记录
 
-# STM32 BMS_V2 与 RK3568 真实 CAN 联调记录
-
-日期：2026-12-04。下位机工程 D:/BMS/BMS_V2；上位机工程 D:/BMS/BMS_HostUI。
+日期：2026-12-04。下位机工程 D:/BMS/firmware；上位机工程 D:/BMS/host。
 
 ## 完成结果
 
@@ -19,7 +17,7 @@ RK3568 已运行新版全屏上位机，接收五节电压、总压、电流、�
 - 接收任务栈从 64 调到 192 words；FreeRTOS 堆从 8KB 调到 10KB，并开启栈余量查询，保证通信任务有余量。
 - 保护任务只增加只读状态 getter。没有通过 CAN 写 MOS、均衡或故障复位。
 - 上位机实现 CAN v1 组帧、定点数解码、自动 Ping、曲线更新及断连清空/重连。
-- 原 Keil 工程和目标名称仍为 BMS_V1，文件位于 BMS_V2/MDK-ARM/BMS_V1.uvprojx；并未修改 D:/BMS/BMS_V1。
+- 原 Keil 工程和目标名称仍为 BMS_V1，文件位于 firmware/MDK-ARM/BMS_V1.uvprojx；并未修改 D:/BMS/BMS_V1。
 
 ## 编译、内存与下载
 
@@ -66,3 +64,5 @@ RK 计数增量：RX 482、TX 10，RX/TX 错误和 RX 丢包增量均为 0。
 SOC/SOH、均衡和远程故障复位仍未实现。本次验证通信与展示，不替代对既有电池保护算法的完整验证。
 
 补充只读请求检查：在上一周期结束后请求立即上报，新周期在 39.83ms 内完整到达；长度不足的请求返回结果 1。
+
+> 当前源码目录为 `host/` 与 `firmware/`。文中的旧 Linux 绝对路径和固件归档文件名保留用于对应既有部署、测试记录，当前构建入口见仓库根 README。

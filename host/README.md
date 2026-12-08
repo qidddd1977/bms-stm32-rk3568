@@ -1,6 +1,6 @@
 # RK3568 BMS Qt Designer UI
 
-本工程只面向 RK3568 / Linux AArch64 / Qt 5 Widgets / 1024×600，现已接入非阻塞 SocketCAN 和独立 CAN 工作线程；已接入 BMS_V2 的五节电池遥测、独立充放电控制与自动恢复配置，SOC/SOH 估算和内置均衡由 STM32 执行，上位机按设备有效性显示结果。
+本工程只面向 RK3568 / Linux AArch64 / Qt 5 Widgets / 1024×600，现已接入非阻塞 SocketCAN 和独立 CAN 工作线程；已接入 firmware 的五节电池遥测、独立充放电控制与自动恢复配置，SOC/SOH 估算和内置均衡由 STM32 执行，上位机按设备有效性显示结果。
 
 ## 编辑界面
 
@@ -15,9 +15,11 @@
 只有根目录一个 `CMakeLists.txt`。默认只有 `bms_host_ui` 一个应用目标，不再提供 `.pro`、独立 toolchain 或桌面预览脚本。
 当前虚拟机选择 **RK3568 BMS Qt 5.12.9** 套件，根 CMake 的 `BMS_QT_ROOT` 默认为 `$HOME/CROSS_COMPILE/Qt-5.12.9-arm64`。
 
+在仓库根目录执行：
+
 ```sh
-cmake -S /home/floragato/BMS_HostUI -B /home/floragato/BMS_HostUI/build-rk3568-ui -DCMAKE_BUILD_TYPE=Debug
-cmake --build /home/floragato/BMS_HostUI/build-rk3568-ui -j4
+cmake -S host -B host/build-rk3568-ui -DCMAKE_BUILD_TYPE=Debug
+cmake --build host/build-rk3568-ui -j4
 ```
 
 不要在 Kit 中填写 Pango Debian rootfs 作为 Sysroot，也不要再设置已删除的 `CMAKE_TOOLCHAIN_FILE`。make/uic/moc 在虚拟机执行，生成的是 ARM64 程序。

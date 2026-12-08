@@ -4,8 +4,8 @@
 !/.gitattributes
 !/README.md
 !/THIRD_PARTY.md
-!/BMS_HostUI/
-!/BMS_V2/
+!/host/
+!/firmware/
 !/docs/
 
 # 本机构建、缓存和编辑器配置。
@@ -33,9 +33,9 @@
 **/*.7z
 
 # Keil 生成文件，保留 uvprojx、启动汇编及 RTE 头文件。
-/BMS_V2/MDK-ARM/BMS_V1/
-/BMS_V2/MDK-ARM/DebugConfig/
-/BMS_V2/MDK-ARM/BMS_Analysis.c
+/firmware/MDK-ARM/BMS_V1/
+/firmware/MDK-ARM/DebugConfig/
+/firmware/MDK-ARM/BMS_Analysis.c
 **/*.uvguix.*
 **/*.uvoptx
 **/*.o
@@ -52,11 +52,11 @@
 **/*.iex
 **/*.htm
 **/*.build_log.*
-/BMS_V2/.mxproject
+/firmware/.mxproject
 
 # 技术文档保留上位机 Markdown 与图片副本。
 **/*.docx
-/BMS_V2/docs/technical-document/
+/firmware/docs/technical-document/
 
 # 认证信息和本机环境。
 **/.env

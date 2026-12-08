@@ -2,7 +2,7 @@
 
 # 充放电控制与自动恢复实现说明
 
-当前工程：D:/BMS/BMS_HostUI；下位机：D:/BMS/BMS_V2。
+当前工程：D:/BMS/host；下位机：D:/BMS/firmware。
 界面仍为一个 forms/main_window.ui，构建仍只有根目录 CMakeLists.txt。
 
 ## 界面行为
@@ -58,3 +58,5 @@
 完整字节协议见 CAN_PROTOCOL.md。RK 程序在 /home/linaro/BMS_HostUI/bms_host_ui，启动参数为
 `--fullscreen --can-interface can1 --can-bitrate 500000`。
 Linux 虚拟机源工程已同步至 /home/floragato/BMS_HostUI。
+
+> 当前源码目录为 `host/` 与 `firmware/`。文中的旧 Linux 绝对路径和固件归档文件名保留用于对应既有部署、测试记录，当前构建入口见仓库根 README。

@@ -8,8 +8,8 @@ RK3568 / Qt Widgets · STM32F103 / FreeRTOS · BQ76920 · CAN
 
 | 项目 | 当前基线 |
 | --- | --- |
-| 上位机工程 | D:/BMS/BMS_HostUI |
-| 下位机工程 | D:/BMS/BMS_V2 |
+| 上位机工程 | D:/BMS/host |
+| 下位机工程 | D:/BMS/firmware |
 | 上位机软件版本 | CMake project VERSION 0.2.0 |
 | 电池配置 | 5S 普通 4.2V 锂离子，单节约 2900mAh |
 | 显示与通信 | 1024×600 横屏，经典 CAN，名义 500kbit/s |
@@ -19,7 +19,7 @@ RK3568 / Qt Widgets · STM32F103 / FreeRTOS · BQ76920 · CAN
 
 本次仅核对代码并编制文档，没有重新烧录设备、开启充放电或执行新的带载测试。文中实测结论均来自已归档记录，证据与限制见第 23、24 章。
 
-文档版本与应用版本分别维护。下位机虽然使用 BMS_V2 目录，原 Keil 工程及构建目标仍名为 BMS_V1，这是保留的工程名称。
+文档版本与应用版本分别维护。下位机虽然使用 firmware 目录，原 Keil 工程及构建目标仍名为 BMS_V1，这是保留的工程名称。
 
 <!-- pagebreak -->
 
@@ -584,13 +584,13 @@ MOS 控制等待实际位符合请求；恢复配置等待预期修订号与整�
 唯一构建入口为上位机根 CMakeLists.txt，平台限定 Linux AArch64；C++17，Qt5 Widgets，CMake≥3.16。默认只生成 bms_host_ui，BMS_BUILD_TESTS=ON 时才额外生成测试程序，不存在两份应用工程。[S10]
 
 ```sh
-cmake -S /home/floragato/BMS_HostUI \
-  -B /home/floragato/BMS_HostUI/build-rk3568-ui \
+cmake -S host \
+  -B host/build-rk3568-ui \
   -DCMAKE_BUILD_TYPE=Debug \
   -DBMS_QT_ROOT=/home/floragato/CROSS_COMPILE/Qt-5.12.9-arm64 \
   -DBMS_BUILD_TESTS=OFF
-cmake --build /home/floragato/BMS_HostUI/build-rk3568-ui -j4
-file /home/floragato/BMS_HostUI/build-rk3568-ui/bms_host_ui
+cmake --build host/build-rk3568-ui -j4
+file host/build-rk3568-ui/bms_host_ui
 ```
 
 Qt Creator 中打开根 CMakeLists.txt，选择 RK3568 BMS Qt 5.12.9 套件。C++ 编译器为 /usr/bin/aarch64-linux-gnu-g++，BMS_QT_ROOT 指向 ARM64 Qt SDK；make、moc、uic 必须是在 Ubuntu 主机能运行的工具。
@@ -607,7 +607,7 @@ Qt Creator 中打开根 CMakeLists.txt，选择 RK3568 BMS Qt 5.12.9 套件。C+
 
 ## 21　下位机构建、下载与资源
 
-打开 D:/BMS/BMS_V2/MDK-ARM/BMS_V1.uvprojx，目标 BMS_V1；使用 ARMCC 5.06 update 7，保持原 HAL/FreeRTOS 工程。构建前确认 ROM 起址 0x08000000、长度 0xF800；两个学习日志页不纳入程序区。[S10]
+打开 D:/BMS/firmware/MDK-ARM/BMS_V1.uvprojx，目标 BMS_V1；使用 ARMCC 5.06 update 7，保持原 HAL/FreeRTOS 工程。构建前确认 ROM 起址 0x08000000、长度 0xF800；两个学习日志页不纳入程序区。[S10]
 
 | 最近归档构建项 | 字节数 / 结果 |
 | --- | --- |
@@ -755,7 +755,7 @@ QtTest 汇总计数包含 initTestCase/cleanupTestCase，不能全部当作独�
 
 ## 附录 B　源码索引、资料与归档
 
-下表路径分别相对固件根 F=D:/BMS/BMS_V2、上位机根 H=D:/BMS/BMS_HostUI。同前缀下的 .c/.h 或 .cpp/.h 共同构成模块接口与实现。
+下表路径分别相对固件根 F=D:/BMS/firmware、上位机根 H=D:/BMS/host。同前缀下的 .c/.h 或 .cpp/.h 共同构成模块接口与实现。
 
 | 索引 | 源码或记录位置 | 对应内容 |
 | --- | --- | --- |
@@ -783,3 +783,5 @@ outputs/bms-soc-soh-balance
 ```
 
 本文界面图片取自 E 中的实机截图；示意流程图按当前源代码整理。Markdown 版与 Word 版为同一内容基线，图像保存在相邻 assets 目录。后续修改应同步更新协议、算法参数、构建命令、验证范围与本文版本。
+
+> 当前源码目录为 `host/` 与 `firmware/`。文中的旧 Linux 绝对路径和固件归档文件名保留用于对应既有部署、测试记录，当前构建入口见仓库根 README。

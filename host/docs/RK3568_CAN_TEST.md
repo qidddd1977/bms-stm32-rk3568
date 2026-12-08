@@ -1,6 +1,6 @@
 # RK3568 SocketCAN 整合与板端测试记录（历史）
 
-后续已与 BMS_V2 完成物理 CAN 联调，最新结果见 STM32_RK_CAN_LINK_TEST.md。以下保留原先未接入下位机时的记录。
+后续已与 firmware 完成物理 CAN 联调，最新结果见 STM32_RK_CAN_LINK_TEST.md。以下保留原先未接入下位机时的记录。
 
 日期：2026-12-04。范围按用户确认：仅验证 RK3568 上位机；STM32 尚未实现 CAN 电池数据发送，未做外部总线接线测试。
 
@@ -56,3 +56,5 @@ DISPLAY=:0 /home/linaro/BMS_HostUI/bms_host_ui --fullscreen --can-interface can0
 ```
 
 重启后如接口尚未启用，应先按 src/backend/README.md 配置 Linux CAN 接口。--can-bitrate 与设置页预设速率不自动修改或读取系统速率。
+
+> 当前源码目录为 `host/` 与 `firmware/`。文中的旧 Linux 绝对路径和固件归档文件名保留用于对应既有部署、测试记录，当前构建入口见仓库根 README。

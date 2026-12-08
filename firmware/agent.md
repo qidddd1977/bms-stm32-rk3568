@@ -1,6 +1,6 @@
-# BMS_V2 下位机开发规范
+# firmware 下位机开发规范
 
-用户指定当前工程为 D:/BMS/BMS_V2，上位机为 D:/BMS/BMS_HostUI。
+用户指定当前工程为 D:/BMS/firmware，上位机为 D:/BMS/host。
 
 - 保留现有 STM32F103 HAL、FreeRTOS 任务与保护状态机框架。通信在原 Bms_SendTask / Bms_CanReceiveTask 中完成，不随意重构采集与保护逻辑。
 - CAN 协议以 CAN_PROTOCOL.md 为准；已开放遥测、Ping、独立充放电与恢复配置/手动恢复，具体见控制扩展。

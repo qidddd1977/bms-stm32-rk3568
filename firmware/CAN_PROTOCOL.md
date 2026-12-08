@@ -1,6 +1,6 @@
 # BMS CAN v1 协议
 
-适用：STM32F103 BMS_V2 与 RK3568 BMS_HostUI。经典 CAN、11 位标准数据帧，DLC 均为 8，整数均为小端。
+适用：STM32F103 firmware 与 RK3568 host。经典 CAN、11 位标准数据帧，DLC 均为 8，整数均为小端。
 名义速率 500000 bit/s。当前 RK 驱动实际 498322 bit/s，本次物理连线实测通过。当前实际接口为 Linux can1。
 
 ## 周期遥测（STM32 → RK）
@@ -42,8 +42,8 @@ ID 0x300：byte0=版本1，byte1=操作码，byte2..3=事务号 uint16，byte4..
 
 ## 工程位置
 
-- 下位机：D:/BMS/BMS_V2；沿用 MDK-ARM/BMS_V1.uvprojx（保留原 Keil 工程和目标名称）。
-- 上位机：D:/BMS/BMS_HostUI；Linux 虚拟机 /home/floragato/BMS_HostUI。
+- 下位机：D:/BMS/firmware；沿用 MDK-ARM/BMS_V1.uvprojx（保留原 Keil 工程和目标名称）。
+- 上位机：D:/BMS/host；Linux 虚拟机 /home/floragato/BMS_HostUI。
 - 板端程序：/home/linaro/BMS_HostUI/bms_host_ui，使用 --can-interface can1 --can-bitrate 500000 --fullscreen。
 
 系统 CAN 接口须预先配置并启用。本次没有修改开机启动设置，重启后按上位机 README 配置接口。
@@ -151,3 +151,5 @@ bit4 保护条件拦截，bit5 I2C/回读异常，bit6 学习记录保存失败�
 均衡启用时，上位机每秒发送原 Ping(0x01)续租。STM32只有在长度8、版本1的合法Ping到达后更新心跳；
 最后心跳超过5秒，原保护任务取消会话并关闭均衡。该机制不修改充放电许可。
 SOH算法、学习保存条件与均衡限制详见 SOC_SOH_BALANCE.md。
+
+> 当前源码目录为 `host/` 与 `firmware/`。文中的旧 Linux 绝对路径和固件归档文件名保留用于对应既有部署、测试记录，当前构建入口见仓库根 README。

@@ -3,7 +3,7 @@
 ## 单向数据流
 
 ```text
-SocketCAN / BmsBackend（已接入 BMS_V2 CAN v1）
+SocketCAN / BmsBackend（已接入 firmware CAN v1）
   → Snapshot / TrendSample / 历史记录
   → MainWindow 分发
   → 各页面和图表

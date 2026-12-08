@@ -1,4 +1,4 @@
-# SocketCAN 与 BMS_V2 数据接入
+# SocketCAN 与 firmware 数据接入
 
 正式程序由 ApplicationController 管理独立 CAN 工作线程。现已接入五节电压、总压、电流、温度、软件运行/告警状态、独立充放电、自动恢复配置与受保护的手动恢复，使用 docs/CAN_PROTOCOL.md 定义的 v1 协议。
 
